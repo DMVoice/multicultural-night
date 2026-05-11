@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China · Multicultural Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0d0a07;
+    --bg2:       #141009;
+    --surface:   #1c160f;
+    --surface2:  #241d14;
+    --gold:      #c9984a;
+    --gold-lt:   #e8c07a;
+    --gold-dim:  #7a5c2a;
+    --red:       #b83030;
+    --red-lt:    #d94f4f;
+    --cream:     #f0e8d8;
+    --muted:     #8a7a65;
+    --border:    rgba(201,152,74,0.18);
+    --serif-cn:  'Noto Serif SC', serif;
+    --serif-en:  'Cormorant Garamond', serif;
+    --mono:      'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--serif-en);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: linear-gradient(to bottom, rgba(13,10,7,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: var(--serif-cn);
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--muted); font-size: 0.75rem; font-family: var(--mono); letter-spacing: 0.08em; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-tabs button {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-transform: uppercase;
+  }
+  .nav-tabs button:hover,
+  .nav-tabs button.active {
+    color: var(--gold);
+    border-color: var(--border);
+    background: rgba(201,152,74,0.06);
+  }
+
+  /* ── Sections ── */
+  .section { display: none; min-height: 100vh; }
+  .section.active { display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(184,48,48,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,152,74,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,152,74,0.04) 0%, transparent 50%);
+  }
+
+  /* Decorative circle */
+  .hero-circle {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,152,74,0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate 40s linear infinite;
+  }
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,152,74,0.06);
+  }
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    inset: 70px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,152,74,0.04);
+  }
+  @keyframes rotate { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: '—';
+    margin: 0 12px;
+    opacity: 0.5;
+  }
+
+  .hero-cn {
+    font-family: var(--serif-cn);
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 0.12em;
+    position: relative;
+    text-shadow: 0 0 80px rgba(201,152,74,0.3);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-en {
+    font-family: var(--serif-en);
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0.6;
+    margin-top: 10px;
+    letter-spacing: 0.06em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    margin: 32px auto;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-desc {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-cards {
+    display: flex;
+    gap: 16px;
+    margin-top: 52px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    min-width: 130px;
+  }
+  .hero-card:hover {
+    background: var(--surface2);
+    border-color: var(--gold-dim);
+    transform: translateY(-3px);
+  }
+  .hero-card .card-icon { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+  .hero-card .card-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Page Header (shared) ── */
+  .page-header {
+    padding: 110px 60px 50px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .page-header-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.15em;
+    padding-bottom: 4px;
+  }
+  .page-header-title {
+    font-family: var(--serif-cn);
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .page-header-en {
+    font-family: var(--serif-en);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-left: auto;
+    padding-bottom: 6px;
+  }
+
+  /* ── Grid container ── */
+  .grid-container {
+    padding: 50px 60px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  /* ── Food Cards ── */
+  .food-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .food-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent, var(--gold));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .food-card:hover { background: var(--surface2); transform: translateY(-2px); }
+  .food-card:hover::before { opacity: 1; }
+
+  .food-emoji { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+  .food-name-cn {
+    font-family: var(--serif-cn);
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-weight: 600;
+  }
+  .food-name-en {
+    font-family: var(--serif-en);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .food-desc {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: var(--muted);
+    font-family: var(--serif-cn);
+  }
+
+  /* ── Festival Cards ── */
+  .festival-list {
+    padding: 50px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .festival-item {
+    background: var(--bg);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: start;
+    gap: 32px;
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative;
+  }
+  .festival-item:hover { background: var(--surface); }
+  .festival-item.open { background: var(--surface2); }
+
+  .festival-month {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    padding-top: 6px;
+  }
+  .festival-name-cn {
+    font-family: var(--serif-cn);
+    font-size: 1.5rem;
+    color: var(--cream);
+    font-weight: 600;
+  }
+  .festival-name-en {
+    font-family: var(--serif-en);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .festival-emoji { font-size: 2rem; text-align: right; padding-top: 2px; }
+
+  .festival-detail {
+    display: none;
+    grid-column: 2 / 3;
+    padding-top: 16px;
+  }
+  .festival-item.open .festival-detail { display: block; }
+  .festival-desc {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-family: var(--serif-cn);
+    margin-bottom: 14px;
+  }
+  .festival-customs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .custom-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* ── Quiz ── */
+  .quiz-container {
+    padding: 50px 60px 80px;
+    max-width: 680px;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+  }
+  .quiz-progress-dot {
+    height: 2px;
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 2px;
+    transition: background 0.4s;
+  }
+  .quiz-progress-dot.done { background: var(--gold); }
+  .quiz-progress-dot.current { background: var(--gold-dim); }
+
+  .quiz-q-num {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .quiz-question {
+    font-family: var(--serif-cn);
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-option {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--cream);
+    font-family: var(--serif-cn);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .quiz-option:hover:not(:disabled) { background: var(--surface2); border-color: var(--gold-dim); }
+  .quiz-option.correct { border-color: #4a7c59; background: rgba(74,124,89,0.12); color: #7ec89a; }
+  .quiz-option.wrong   { border-color: #7c3030; background: rgba(124,48,48,0.12); color: #c87a7a; }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-option-key {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold-dim);
+    border: 1px solid var(--border);
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .quiz-feedback {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-family: var(--serif-cn);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(74,124,89,0.1); color: #7ec89a; border: 1px solid rgba(74,124,89,0.2); }
+  .quiz-feedback.wrong   { background: rgba(124,48,48,0.1);  color: #c87a7a; border: 1px solid rgba(124,48,48,0.2); }
+
+  .quiz-next {
+    margin-top: 24px;
+    display: none;
+    background: none;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .quiz-next.show { display: inline-flex; align-items: center; gap: 10px; }
+  .quiz-next:hover { background: rgba(201,152,74,0.08); }
+
+  .quiz-result {
+    display: none;
+    text-align: center;
+    padding: 60px 0;
+  }
+  .quiz-result.show { display: block; }
+  .quiz-result-score {
+    font-family: var(--serif-en);
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .quiz-result-label {
+    font-family: var(--serif-cn);
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .quiz-result-msg {
+    font-family: var(--serif-cn);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-top: 24px;
+    line-height: 1.7;
+  }
+  .quiz-restart {
+    margin-top: 36px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .quiz-restart:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showSection('home')">
+    中国文化
+    <span>CHINA · 2025</span>
+  </a>
+  <ul class="nav-tabs">
+    <li><button onclick="showSection('home')" class="active" id="tab-home">首页</button></li>
+    <li><button onclick="showSection('food')" id="tab-food">美食</button></li>
+    <li><button onclick="showSection('festivals')" id="tab-festivals">节日</button></li>
+    <li><button onclick="showSection('quiz')" id="tab-quiz">问答</button></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home" class="section active">
+  <div id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-tag">Multicultural Night · 多文化之夜</div>
+    <div class="hero-cn">中国</div>
+    <div class="hero-en">The Middle Kingdom</div>
+    <div class="hero-divider"></div>
+    <div class="hero-desc">
+      五千年文明，跨越山河湖海。<br>探索中国的美食、节日与传统文化。
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="showSection('food')">
+        <span class="card-icon">🍜</span>
+        <div class="card-label">美食</div>
+      </div>
+      <div class="hero-card" onclick="showSection('festivals')">
+        <span class="card-icon">🧧</span>
+        <div class="card-label">节日</div>
+      </div>
+      <div class="hero-card" onclick="showSection('quiz')">
+        <span class="card-icon">🎯</span>
+        <div class="card-label">知识问答</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOD ── -->
+<section id="food" class="section">
+  <div class="page-header">
+    <span class="page-header-num">01</span>
+    <h1 class="page-header-title">中华美食</h1>
+    <span class="page-header-en">Chinese Cuisine</span>
+  </div>
+  <div class="grid-container" id="food-grid"></div>
+</section>
+
+<!-- ── FESTIVALS ── -->
+<section id="festivals" class="section">
+  <div class="page-header">
+    <span class="page-header-num">02</span>
+    <h1 class="page-header-title">传统节日</h1>
+    <span class="page-header-en">Festivals & Traditions</span>
+  </div>
+  <div class="festival-list" id="festival-list"></div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section id="quiz" class="section">
+  <div class="page-header">
+    <span class="page-header-num">03</span>
+    <h1 class="page-header-title">文化问答</h1>
+    <span class="page-header-en">Culture Quiz</span>
+  </div>
+  <div class="quiz-container">
+    <div id="quiz-game">
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <div class="quiz-q-num" id="quiz-q-num"></div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">
+        下一题 <span>→</span>
+      </button>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="quiz-result-score" id="result-score"></div>
+      <div class="quiz-result-label">答对题数</div>
+      <div class="quiz-result-msg" id="result-msg"></div>
+      <button class="quiz-restart" onclick="startQuiz()">重新挑战 ↺</button>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── Data ───────────────────────────────────────────────
+const FOODS = [
+  { emoji:'🥟', cn:'饺子', en:'Dumplings',
+    desc:'农历新年必吃！形状像古代金元宝，象征财运。北方人过年必备，家人围坐一起包饺子是重要习俗。' },
+  { emoji:'🦆', cn:'北京烤鸭', en:'Peking Duck',
+    desc:'皮脆肉嫩，用果木烤制，已有600年皇家食谱历史。搭配薄饼、葱丝和甜面酱食用。' },
+  { emoji:'🍲', cn:'火锅', en:'Hot Pot',
+    desc:'麻辣或清汤底，朋友围坐一起涮食各种食材，是最有气氛的中国饮食体验。' },
+  { emoji:'🥮', cn:'月饼', en:'Mooncake',
+    desc:'中秋节必备，内馅有莲蓉、蛋黄、豆沙等，外层印有精美花纹，象征团圆。' },
+  { emoji:'🍡', cn:'汤圆', en:'Tang Yuan',
+    desc:'糯米团子配甜馅，元宵节食用，象征家庭团圆。可水煮或油炸，甜糯可口。' },
+  { emoji:'🫓', cn:'包子', en:'Baozi',
+    desc:'蓬松面皮包住鲜肉或甜豆沙，是中国最受欢迎的早餐之一，各地口味各有特色。' },
+  { emoji:'🍜', cn:'兰州拉面', en:'Lanzhou Noodles',
+    desc:'手工拉制的细长面条，配牛肉清汤，撒葱花、香菜和红辣椒，是西北最著名的面食。' },
+  { emoji:'🍚', cn:'扬州炒饭', en:'Yangzhou Fried Rice',
+    desc:'粒粒分明的米饭配鸡蛋、虾仁和蔬菜，是中国最经典的炒饭做法，享誉全球。' },
+];
+
+const FESTIVALS = [
+  { emoji:'🧧', cn:'春节', en:'Chinese New Year', month:'1–2月',
+    desc:'中国最重要的传统节日，家人团聚、发红包、放烟花、舞龙舞狮。庆祝活动从除夕持续到元宵，长达15天。',
+    customs:['红包 Red Envelopes 💰','舞龙 Dragon Dance 🐉','贴对联 Couplets 📜','年夜饭 Reunion Dinner 🍽️'] },
+  { emoji:'🥮', cn:'中秋节', en:'Mid-Autumn Festival', month:'9–10月',
+    desc:'农历八月十五赏月，家人团圆，分吃月饼，孩子提灯笼游玩。月亮最圆的夜晚，象征团圆与思念。',
+    customs:['赏月 Moon Gazing 🌕','月饼 Mooncakes 🥮','提灯笼 Lanterns 🏮','猜灯谜 Riddles 🎭'] },
+  { emoji:'🐉', cn:'端午节', en:'Dragon Boat Festival', month:'5–6月',
+    desc:'农历五月初五，纪念爱国诗人屈原。赛龙舟、吃粽子是核心习俗，充满激情与竞技精神。',
+    customs:['赛龙舟 Dragon Boats 🚣','粽子 Zongzi 🎁','挂艾草 Mugwort 🌿','系五彩绳 Color Bracelet 🪢'] },
+  { emoji:'🏮', cn:'元宵节', en:'Lantern Festival', month:'1–2月',
+    desc:'春节的最后一天，农历正月十五。赏花灯、猜灯谜、吃汤圆，华灯璀璨，热闹非凡。',
+    customs:['花灯 Flower Lanterns 🏮','猜灯谜 Riddles 🎭','吃汤圆 Tang Yuan 🍡','舞狮 Lion Dance 🦁'] },
+];
+
+const QUESTIONS = [
+  { q:'中国的长城大约有多长？', opts:['约 1,000 公里','约 8,850 公里','约 21,196 公里','约 50,000 公里'], ans:2,
+    explain:'中国长城全程约 21,196 公里，历经多个朝代修建，是世界上最长的人工建筑。' },
+  { q:'中国有多少个传统节日被列入联合国非物质文化遗产？', opts:['3 个','8 个','15 个','超过 40 个'], ans:3,
+    explain:'截至近年，中国已有超过40个项目被列入联合国非遗名录，是全球拥有最多非遗项目的国家之一。' },
+  { q:'饺子的形状据说像什么，因此在新年时象征财运？', opts:['元宝（古代货币）','月亮','弯弓','莲花'], ans:0,
+    explain:'饺子的半月形酷似古代金元宝，因此在春节期间吃饺子寓意招财进宝、吉祥如意。' },
+  { q:'中国是哪种饮品的发源地？', opts:['咖啡','可可','茶','柠檬水'], ans:2,
+    explain:'茶起源于中国，已有超过四千年的历史。传说由神农氏发现，后经丝绸之路传遍世界。' },
+  { q:'中国传统十二生肖中，哪种动物排在第一位？', opts:['虎','龙','鼠','牛'], ans:2,
+    explain:'鼠排十二生肖之首！传说是因为在玉帝举办的赛跑中，聪明的鼠偷坐在牛背上，最后在终点前跳下抢先到达。' },
+];
+
+// ─── Navigation ─────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'quiz') startQuiz();
+}
+
+// ─── Food ────────────────────────────────────────────────
+function buildFood() {
+  const grid = document.getElementById('food-grid');
+  grid.innerHTML = FOODS.map(f => `
+    <div class="food-card">
+      <span class="food-emoji">${f.emoji}</span>
+      <div class="food-name-cn">${f.cn}</div>
+      <div class="food-name-en">${f.en}</div>
+      <div class="food-desc">${f.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ─── Festivals ───────────────────────────────────────────
+function buildFestivals() {
+  const list = document.getElementById('festival-list');
+  list.innerHTML = FESTIVALS.map((f, i) => `
+    <div class="festival-item" id="fest-${i}" onclick="toggleFest(${i})">
+      <div class="festival-month">${f.month}</div>
+      <div>
+        <div class="festival-name-cn">${f.cn}</div>
+        <div class="festival-name-en">${f.en}</div>
+        <div class="festival-detail">
+          <div class="festival-desc">${f.desc}</div>
+          <div class="festival-customs">
+            ${f.customs.map(c => `<span class="custom-tag">${c}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="festival-emoji">${f.emoji}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFest(i) {
+  const el = document.getElementById('fest-' + i);
+  el.classList.toggle('open');
+}
+
+// ─── Quiz ────────────────────────────────────────────────
+let qIndex = 0, score = 0, answered = false;
+
+function startQuiz() {
+  qIndex = 0; score = 0; answered = false;
+  document.getElementById('quiz-game').style.display = 'block';
+  document.getElementById('quiz-result').classList.remove('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = QUESTIONS[qIndex];
+  const total = QUESTIONS.length;
+
+  // Progress
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = Array.from({length: total}, (_, i) =>
+    `<div class="quiz-progress-dot ${i < qIndex ? 'done' : i === qIndex ? 'current' : ''}"></div>`
+  ).join('');
+
+  document.getElementById('quiz-q-num').textContent = `第 ${qIndex + 1} 题 / 共 ${total} 题`;
+  document.getElementById('quiz-question').textContent = q.q;
+
+  const keys = ['A','B','C','D'];
+  document.getElementById('quiz-options').innerHTML = q.opts.map((o, i) => `
+    <button class="quiz-option" onclick="answer(${i})">
+      <span class="quiz-option-key">${keys[i]}</span>
+      ${o}
+    </button>
+  `).join('');
+
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-next').className = 'quiz-next';
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[qIndex];
+  const opts = document.querySelectorAll('.quiz-option');
+
+  opts.forEach(o => o.disabled = true);
+  opts[q.ans].classList.add('correct');
+  if (i !== q.ans) opts[i].classList.add('wrong');
+  else score++;
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'quiz-feedback show ' + (i === q.ans ? 'correct' : 'wrong');
+  fb.textContent = (i === q.ans ? '✓ 答对了！' : '✗ 答错了。') + ' ' + q.explain;
+
+  const nxt = document.getElementById('quiz-next');
+  nxt.className = 'quiz-next show';
+  nxt.textContent = qIndex < QUESTIONS.length - 1 ? '下一题 →' : '查看结果 →';
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= QUESTIONS.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-game').style.display = 'none';
+  const res = document.getElementById('quiz-result');
+  res.classList.add('show');
+  document.getElementById('result-score').textContent = `${score} / ${QUESTIONS.length}`;
+  const msgs = [
+    '继续努力，多了解中国文化吧！🌱',
+    '不错！你对中国文化有一定了解。🌟',
+    '很棒！你是中国文化小达人！🏆',
+  ];
+  const msgEl = document.getElementById('result-msg');
+  if (score <= 1) msgEl.textContent = msgs[0];
+  else if (score <= 3) msgEl.textContent = msgs[1];
+  else msgEl.textContent = msgs[2];
+}
+
+// ─── Init ────────────────────────────────────────────────
+buildFood();
+buildFestivals();
+startQuiz();
+</script>
+</body>
+</html>

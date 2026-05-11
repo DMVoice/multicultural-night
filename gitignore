@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.cursor/
+*.swp
+*.swo
+
+# Env / secrets（重要：API key 绝对不能上传）
+.env
+.env.local
+.env*.local
+
+# Node（以后加 npm 包时用到）
+node_modules/
